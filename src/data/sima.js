@@ -1,11 +1,11 @@
-﻿export const simaData = {
+export const simaData = {
   project: {
     name: "SIMA",
     fullName: "SIMA — Sistema Integral de Monitoreo del Aprendiz",
     tagline: "Información clara para acompañar a tiempo.",
     shortDescription:
       "Ecosistema web y móvil desarrollado colaborativamente para integrar asistencia, observaciones, alertas, justificaciones y consultas de seguimiento integral según el rol y alcance de cada actor del sistema.",
-    status: "Proyecto Desplegado En Producción",
+    status: "Proyecto desplegado en producción",
     statusDescription:
       "SIMA integra una aplicación web, una aplicación móvil, una API y una base de datos para apoyar el seguimiento integral y administrativo. El proyecto se encuentra desplegado en producción y cuenta con funcionalidades implementadas para la gestión de asistencia, observaciones, alertas, justificaciones y consulta de información según el rol y alcance de cada actor del sistema.",
     context:
@@ -35,7 +35,7 @@
       },
       {
         label: "Resultado",
-        title: "Proyecto Desplegado En Producción",
+        title: "Proyecto desplegado en producción",
         text: "El sistema se presenta como proyecto colaborativo desplegado, sin afirmar producción oficial del SENA ni uso institucional generalizado.",
       },
     ],

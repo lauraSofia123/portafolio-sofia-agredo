@@ -5,7 +5,7 @@ export const profileData = {
   availability: "Disponible Para Prácticas",
   location: "Popayán, Colombia",
   city: "Popayán, Colombia",
-  github: "https://github.com/tatalds81-cmyk",
+  github: "https://github.com/lauraSofia123",
   description:
     "Desarrolladora de software junior con experiencia académica en aplicaciones web y móviles. Me interesa construir soluciones funcionales, intuitivas y orientadas a necesidades reales.",
   projectDescription:
@@ -26,7 +26,7 @@ export const profileData = {
         "Hola Sofia, vi tu portafolio y me gustaría conversar contigo sobre un proyecto de desarrollo de software.",
     },
     github: {
-      url: "https://github.com/tatalds81-cmyk",
+      url: "https://github.com/lauraSofia123",
       label: "Revisar mis repositorios",
     },
   },

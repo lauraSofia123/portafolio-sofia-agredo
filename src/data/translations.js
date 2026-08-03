@@ -1,4 +1,4 @@
-﻿export const translations = {
+export const translations = {
   es: {
     language: {
       ariaLabel: "Cambiar idioma a inglés",
@@ -32,10 +32,10 @@
       focusLine: "Desarrollo soluciones web y móviles conectadas con APIs, bases de datos y servicios backend.",
       description:
         "Construyo productos funcionales, claros y mantenibles, aplicando pruebas de software orientadas a la calidad.",
-      skills: ["React", "Node.js", "MySQL", "Flutter", "Pruebas De Software"],
+      skills: ["React", "Node.js", "MySQL", "Flutter", "Pruebas de software"],
       skillsAria: "Tecnologías principales",
       projectsButton: "Ver proyecto SIMA",
-      whatsappButton: "Contactar Por WhatsApp",
+      whatsappButton: "Contactar por WhatsApp",
       whatsappAria: "Contactar a Sofia Agredo por WhatsApp",
       imageAlt: "Desarrolladora de software analizando código en su estación de trabajo",
       whatsappMessage:
@@ -82,7 +82,7 @@
       projectTitle: "SIMA — Sistema Integral de Monitoreo del Aprendiz",
       projectDescription:
         "Ecosistema web y móvil desarrollado colaborativamente para integrar asistencia, observaciones, alertas, justificaciones y consultas de seguimiento integral según el rol y alcance de cada actor del sistema.",
-      status: "Proyecto Desplegado En Producción",
+      status: "Proyecto desplegado en producción",
       webMobile: "Aplicación Web Y Móvil",
       collaborative: "Trabajo Colaborativo",
       web: "Aplicación Web",
@@ -94,7 +94,7 @@
     },
     contact: {
       eyebrow: "Contacto",
-      title: "Contacto Directo",
+      title: "Contacto directo",
       description:
         "Estoy disponible para participar en proyectos de desarrollo web, aplicaciones móviles, integración de APIs, bases de datos y pruebas de software.",
       support:
@@ -119,13 +119,13 @@
       copyright: "© 2026 Sofia Agredo. Todos los derechos reservados.",
     },
     simaPage: {
-      back: "Volver Al Portafolio",
+      back: "Volver al portafolio",
       eyebrow: "Proyecto Destacado",
       projectTitle: "SIMA — Sistema Integral de Monitoreo del Aprendiz",
       projectDescription:
         "Ecosistema web y móvil desarrollado colaborativamente para integrar asistencia, observaciones, alertas, justificaciones y consultas de seguimiento integral según el rol y alcance de cada actor del sistema.",
       statusAria: "Estado y alcance del proyecto",
-      status: "Proyecto Desplegado En Producción",
+      status: "Proyecto desplegado en producción",
       web: "Aplicación Web",
       mobile: "Aplicación Móvil",
       collaborative: "Trabajo Colaborativo",
@@ -246,7 +246,7 @@
       description: "A summarized view of SIMA before entering the complete project detail.",
       projectTitle: "SIMA — Integrated Apprentice Monitoring System",
       projectDescription:
-        "A collaboratively developed web and mobile ecosystem that integrates attendance, observations, alerts, justifications, and integral monitoring queries according to each system actor's role and scope.",
+        "A collaboratively developed web and mobile ecosystem that integrates attendance, observations, alerts, justifications, and integrated monitoring queries according to each system actor's role and scope.",
       status: "Project Deployed In Production",
       webMobile: "Web And Mobile Application",
       collaborative: "Collaborative Work",
@@ -288,7 +288,7 @@
       eyebrow: "Featured Project",
       projectTitle: "SIMA — Integrated Apprentice Monitoring System",
       projectDescription:
-        "A collaboratively developed web and mobile ecosystem that integrates attendance, observations, alerts, justifications, and integral monitoring queries according to each system actor's role and scope.",
+        "A collaboratively developed web and mobile ecosystem that integrates attendance, observations, alerts, justifications, and integrated monitoring queries according to each system actor's role and scope.",
       statusAria: "Project status and scope",
       status: "Project Deployed In Production",
       web: "Web Application",
