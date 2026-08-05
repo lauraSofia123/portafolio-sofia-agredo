@@ -1,4 +1,9 @@
-export default function WhatsAppIcon({ className = "", twoTone = false }) {
+interface WhatsAppIconProps {
+  className?: string;
+  twoTone?: boolean;
+}
+
+export default function WhatsAppIcon({ className = "", twoTone = false }: WhatsAppIconProps) {
   if (twoTone) {
     return (
       <svg

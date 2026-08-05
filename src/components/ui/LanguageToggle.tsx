@@ -1,7 +1,11 @@
-﻿import { Globe2 } from "lucide-react";
+import { Globe2 } from "lucide-react";
 import { useLanguage } from "../../i18n/useLanguage";
 
-export default function LanguageToggle({ className = "" }) {
+interface LanguageToggleProps {
+  className?: string;
+}
+
+export default function LanguageToggle({ className = "" }: LanguageToggleProps) {
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
@@ -29,7 +33,9 @@ export default function LanguageToggle({ className = "" }) {
       >
         EN
       </span>
+      <span className="sr-only" aria-live="polite">
+        {`${t.language.changeStatus} ${language === "es" ? "español" : "english"}`}
+      </span>
     </button>
   );
 }
-

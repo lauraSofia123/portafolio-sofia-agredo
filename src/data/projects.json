@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "id": "sima",
+      "slug": "sima",
+      "featured": true,
+      "category": {
+        "es": "Aplicación Web Y Móvil",
+        "en": "Web And Mobile Application"
+      },
+      "status": {
+        "es": "Proyecto desplegado en producción",
+        "en": "Project Deployed In Production"
+      },
+      "title": {
+        "es": "SIMA — Sistema Integral de Monitoreo del Aprendiz",
+        "en": "SIMA — Integrated Apprentice Monitoring System"
+      },
+      "description": {
+        "es": "Ecosistema web y móvil desarrollado colaborativamente para integrar asistencia, observaciones, alertas, justificaciones y consultas de seguimiento integral según el rol y alcance de cada actor del sistema.",
+        "en": "A collaboratively developed web and mobile ecosystem that integrates attendance, observations, alerts, justifications, and integrated monitoring queries according to each system actor's role and scope."
+      },
+      "technologies": ["React", "Node.js", "MySQL", "Flutter", "JWT"],
+      "highlights": {
+        "es": ["Aplicación Web", "Aplicación Móvil", "Equipo De Aprendices"],
+        "en": ["Web Application", "Mobile Application", "Apprentice Team"]
+      },
+      "caseStudy": "/proyectos/sima",
+      "image": ""
+    }
+  ]
+}

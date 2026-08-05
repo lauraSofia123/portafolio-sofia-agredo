@@ -1,10 +1,13 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { GraduationCap, Layers, Users } from "lucide-react";
 import { profileData } from "../../data/profile";
+import { useFadeUpVariants } from "../../lib/motion";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
+import IconBadge from "../ui/IconBadge";
+import SectionGlow from "../ui/SectionGlow";
 
 const aboutHighlights = [
   {
@@ -25,26 +28,18 @@ const aboutHighlights = [
 ];
 
 export default function About() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: shouldReduceMotion ? 0 : 0.12 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
-    show: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0.01 : 0.45, ease: "easeOut" } }
-  };
+  const { containerVariants, itemVariants } = useFadeUpVariants({
+    stagger: 0.12,
+    distance: 14,
+  });
 
   return (
     <section id="sobre-mi" className="scroll-mt-28 py-16 sm:py-20 lg:py-24 bg-surface/30 relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
-        <div className="absolute top-8 -right-24 sm:-right-10 lg:right-0 w-[240px] sm:w-[340px] lg:w-[460px] h-[240px] sm:h-[340px] lg:h-[460px] bg-brand/5 rounded-full blur-[70px] lg:blur-[100px]" />
-      </div>
+      <SectionGlow
+        circles={[
+          "top-8 -right-24 sm:-right-10 lg:right-0 w-[240px] sm:w-[340px] lg:w-[460px] h-[240px] sm:h-[340px] lg:h-[460px] bg-brand/5 rounded-full blur-[70px] lg:blur-[100px]",
+        ]}
+      />
 
       <Container>
         <motion.div
@@ -85,15 +80,13 @@ export default function About() {
             <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
               {aboutHighlights.map(({ title, icon: Icon, text }) => (
                 <Card key={title} className="p-5 sm:p-6 bg-surface/80">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5 text-brand" aria-hidden="true" />
+                    <div className="flex items-start gap-4">
+                      <IconBadge icon={Icon} />
+                      <div>
+                        <h3 className="text-lg font-bold text-primary mb-2">{title}</h3>
+                        <p className="text-sm sm:text-base text-secondary leading-relaxed">{text}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-base font-bold text-primary mb-2">{title}</h3>
-                      <p className="text-sm text-secondary leading-relaxed">{text}</p>
-                    </div>
-                  </div>
                 </Card>
               ))}
             </motion.div>

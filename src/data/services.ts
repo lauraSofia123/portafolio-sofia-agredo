@@ -1,4 +1,13 @@
-export const services = [
+export interface Service {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  technologies: string[];
+  source: string;
+}
+
+export const services: Service[] = [
   {
     id: "frontend-web",
     title: "Desarrollo Frontend Web",

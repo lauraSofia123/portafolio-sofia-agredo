@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
-import { translations } from "../data/translations";
+import type { ReactNode } from "react";
+import { translations, supportedLanguages } from "../data/translations";
+import type { Language } from "../data/translations";
 import { LanguageContext } from "./languageStateContext";
 
-const supportedLanguages = ["es", "en"];
-
-function getInitialLanguage() {
+function getInitialLanguage(): Language {
   if (typeof window === "undefined") return "es";
 
   try {
     const savedLanguage = window.localStorage.getItem("portfolio-language");
-    if (supportedLanguages.includes(savedLanguage)) return savedLanguage;
+    if (supportedLanguages.includes(savedLanguage as Language)) {
+      return savedLanguage as Language;
+    }
   } catch {
     return "es";
   }
@@ -17,8 +19,8 @@ function getInitialLanguage() {
   return "es";
 }
 
-export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(getInitialLanguage);
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
 
   useEffect(() => {
     document.documentElement.lang = language;

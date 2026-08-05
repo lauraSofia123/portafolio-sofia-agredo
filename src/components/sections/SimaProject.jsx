@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { 
   ClipboardList, 
@@ -76,9 +76,9 @@ const getStatusVariant = (status) => {
 };
 
 const detailSectionTitleClass =
-  "text-2xl sm:text-3xl lg:text-[2.15rem] font-black text-primary border-b border-soft pb-3 leading-tight tracking-tight";
-const detailIntroTextClass = "text-secondary text-sm sm:text-base leading-7";
-const detailCardBodyClass = "text-secondary text-sm sm:text-base leading-7";
+  "text-2xl sm:text-3xl font-bold text-primary border-b border-soft pb-3 leading-tight tracking-tight";
+const detailIntroTextClass = "text-secondary text-sm sm:text-base leading-relaxed";
+const detailCardBodyClass = "text-secondary text-sm sm:text-base leading-relaxed";
 
 const actorIconMap = {
   Instructores: UserCheck,
@@ -105,6 +105,7 @@ function SimaPicture({ image, className = "", loading = "lazy", fetchPriority })
         height={image.height}
         loading={loading}
         fetchPriority={fetchPriority}
+        decoding="async"
         className={`block w-full h-full object-contain ${className}`}
       />
     </picture>
@@ -188,7 +189,7 @@ export function SimaTechnologyStack({ variant = "section" }) {
     <div className={`flex flex-col ${isModal ? "gap-6" : "gap-5"}`}>
       {!isModal && (
         <div className="flex flex-col gap-2">
-          <h4 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-primary tracking-tight leading-tight">
+<h4 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight leading-tight">
             {simaContent.ui.techTitle}
           </h4>
           <p className={`${detailIntroTextClass} max-w-4xl`}>
@@ -293,10 +294,10 @@ export function SimaGallery() {
       <Container>
         <div className="flex flex-col gap-6">
           <div className="max-w-3xl">
-            <span className="block text-brand text-base sm:text-lg font-bold tracking-wider mb-3">
+<span className="block text-brand text-base sm:text-lg font-semibold tracking-wider mb-3">
               {simaContent.ui.galleryLegacyEyebrow}
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary tracking-tight">
+<h2 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight leading-tight">
               {simaContent.ui.galleryLegacyTitle}
             </h2>
             <p className="text-secondary text-sm sm:text-base leading-relaxed mt-3">
@@ -343,10 +344,10 @@ export function SimaUsageGallery({ variant = "section" }) {
     <div className={`flex flex-col ${isModal ? "gap-8" : "gap-10"}`}>
       {!isModal && (
         <div className="max-w-3xl">
-          <span className="block text-brand text-lg sm:text-xl lg:text-2xl font-bold tracking-wide mb-3">
+<span className="block text-brand text-base sm:text-lg font-semibold tracking-wider mb-3">
             {simaContent.ui.galleryEyebrow}
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight leading-tight">
             {simaContent.ui.galleryTitle}
           </h2>
           <p className="text-secondary text-sm sm:text-base leading-relaxed mt-3">
@@ -356,7 +357,7 @@ export function SimaUsageGallery({ variant = "section" }) {
       )}
 
       <div className="flex flex-col gap-5">
-        <h3 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">
+<h3 className="text-xl sm:text-2xl font-bold text-primary tracking-tight leading-tight">
           {simaContent.ui.galleryGroups.access}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
@@ -365,7 +366,7 @@ export function SimaUsageGallery({ variant = "section" }) {
       </div>
 
       <div className="flex flex-col gap-5">
-        <h3 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">
+<h3 className="text-xl sm:text-2xl font-bold text-primary tracking-tight leading-tight">
           {simaContent.ui.galleryGroups.operation}
         </h3>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
@@ -374,7 +375,7 @@ export function SimaUsageGallery({ variant = "section" }) {
       </div>
 
       <div className="flex flex-col gap-5">
-        <h3 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">
+<h3 className="text-xl sm:text-2xl font-bold text-primary tracking-tight leading-tight">
           {simaContent.ui.galleryGroups.ecosystem}
         </h3>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
@@ -462,7 +463,7 @@ export default function SimaProject({
                     </div>
                     <div className="min-w-0">
                       <span className="text-[10px] sm:text-xs font-black tracking-wider text-brand">
-                        0{index + 1} · {methodLabels[index]}
+                        0{index + 1} � {methodLabels[index]}
                       </span>
                       <h5 className="mt-1 text-xl sm:text-2xl font-bold text-primary leading-tight">{channel.title}</h5>
                     </div>
@@ -488,7 +489,7 @@ export default function SimaProject({
         </div>
       </div>
 
-      {/* Clasificación Horaria */}
+      {/* Clasificaci�n Horaria */}
       <div className="flex flex-col gap-4">
         <h4 className={detailSectionTitleClass}>
           {simaContent.ui.timingTitle}
@@ -518,7 +519,7 @@ export default function SimaProject({
               <p className={`relative z-10 ${detailCardBodyClass} flex-1`}>
                 {blk.text}
               </p>
-              <div className="relative z-10 rounded-2xl border border-soft bg-surface/60 p-3.5 text-sm sm:text-base font-mono text-secondary leading-7">
+              <div className="relative z-10 rounded-2xl border border-soft bg-surface/60 p-3.5 text-sm sm:text-base font-mono text-secondary leading-relaxed">
                 {blk.example}
               </div>
             </Card>
@@ -603,7 +604,7 @@ export default function SimaProject({
                 <span className="text-3xl font-black text-primary leading-none">6</span>
                 <span className="text-[10px] font-bold tracking-[0.22em] text-brand">{simaContent.ui.flowSteps}</span>
               </div>
-              <p className="max-w-xl text-secondary text-sm sm:text-base lg:text-sm leading-7">
+              <p className="max-w-xl text-secondary text-sm sm:text-base lg:text-sm leading-relaxed">
                 {simaContent.ui.flowIntro}
               </p>
             </div>
@@ -628,7 +629,7 @@ export default function SimaProject({
                           )}
                         </div>
                         <h5 className="mt-1 text-base sm:text-lg font-bold text-primary leading-snug">{item.step}</h5>
-                        <p className="text-sm sm:text-base text-secondary leading-7 mt-1.5">
+                        <p className="text-sm sm:text-base text-secondary leading-relaxed mt-1.5">
                           {item.description}
                         </p>
                       </div>
@@ -647,7 +648,7 @@ export default function SimaProject({
           <h4 className="text-2xl sm:text-3xl font-bold text-primary leading-tight tracking-tight">
             {simaContent.ui.ecosystemTitle}
           </h4>
-          <p className="max-w-2xl text-secondary text-sm sm:text-base leading-7">
+          <p className="max-w-2xl text-secondary text-sm sm:text-base leading-relaxed">
             {simaContent.ui.ecosystemIntro}
           </p>
         </div>
@@ -716,9 +717,9 @@ export default function SimaProject({
                   <h5 className="font-bold text-primary text-lg sm:text-xl leading-tight">
                     {feat.name}
                   </h5>
-                  <p className="text-secondary text-sm sm:text-base leading-7">
-                    {feat.description}
-                  </p>
+<p className="text-secondary text-sm sm:text-base leading-relaxed">
+                  {feat.description}
+                </p>
                 </div>
               </Card>
             );
@@ -728,7 +729,7 @@ export default function SimaProject({
     </div>
   );
 
-  // 4. Administración institucional
+  // 4. Administraci�n institucional
   const renderInstitutionalAdministrationContent = () => (
     <Card elevated className="sima-superadmin-card relative overflow-hidden p-5 sm:p-6 lg:p-8 border border-brand/20 bg-surface-elevated/45">
       <div className="relative z-10 flex flex-col gap-4">
@@ -746,7 +747,7 @@ export default function SimaProject({
               </h4>
             </div>
           </div>
-          <p className="text-left text-secondary text-sm sm:text-base leading-7">
+          <p className="text-left text-secondary text-sm sm:text-base leading-relaxed">
             {simaContent.superAdmin.description}
           </p>
         </div>
@@ -763,7 +764,7 @@ export default function SimaProject({
                 </div>
                 <div>
                   <h5 className="text-base sm:text-lg font-bold text-primary leading-snug">{point.title}</h5>
-                  <p className="text-[0.92rem] text-secondary leading-6 mt-2">
+<p className="text-sm sm:text-base text-secondary leading-relaxed mt-2">
                     {point.text}
                   </p>
                 </div>
@@ -775,11 +776,11 @@ export default function SimaProject({
     </Card>
   );
 
-  // 5. Pruebas y validación
+  // 5. Pruebas y validaci�n
   const renderTestingValidationContent = () => (
     <Card className="p-5 sm:p-6 border border-soft bg-surface/35">
       <div className="flex flex-col gap-2 mb-5">
-        <h4 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-primary flex items-center gap-3 tracking-tight leading-tight">
+<h4 className="text-2xl sm:text-3xl font-bold text-primary flex items-center gap-3 tracking-tight leading-tight">
           <ShieldCheck className="text-teal-400 w-6 h-6" aria-hidden="true" />
           {simaContent.ui.testingTitle}
         </h4>
@@ -875,7 +876,7 @@ export default function SimaProject({
         >
           {showIntro && (
             <motion.div variants={itemVariants} className="flex flex-col gap-4 border-b border-soft pb-8">
-              <span className="text-brand text-base sm:text-lg font-bold tracking-wider">
+<span className="text-brand text-base sm:text-lg font-semibold tracking-wider">
                 {simaContent.ui.introEyebrow}
               </span>
               
@@ -984,7 +985,7 @@ export default function SimaProject({
                     <h3 className="text-xl sm:text-2xl font-bold text-primary">
                       {simaContent.ui.statusTitle}
                     </h3>
-                    <p className="max-w-[66ch] text-secondary text-sm sm:text-base leading-7 mt-2.5">
+                    <p className="max-w-[66ch] text-secondary text-sm sm:text-base leading-relaxed mt-2.5">
                       {simaContent.project.statusDescription}
                     </p>
                   </div>
@@ -999,7 +1000,7 @@ export default function SimaProject({
                       <h4 className="text-base sm:text-lg font-bold text-primary">
                         {simaContent.futureEvolution.title}
                       </h4>
-                      <p className="max-w-[46ch] text-left text-secondary text-sm sm:text-base leading-7 mt-2">
+                      <p className="max-w-[46ch] text-left text-secondary text-sm sm:text-base leading-relaxed mt-2">
                         {simaContent.futureEvolution.text}
                       </p>
                     </div>
@@ -1014,10 +1015,10 @@ export default function SimaProject({
           <motion.div variants={itemVariants} className="flex flex-col gap-4">
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 border-b border-soft pb-4">
               <div>
-                <h3 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-black text-primary leading-tight tracking-tight">
+<h3 className="text-2xl sm:text-3xl font-bold text-primary leading-tight tracking-tight">
                   {simaContent.ui.projectDetailsTitle}
                 </h3>
-                <p className="mt-2 max-w-3xl text-secondary text-sm sm:text-base leading-7">
+                <p className="mt-2 max-w-3xl text-secondary text-sm sm:text-base leading-relaxed">
                   {simaContent.ui.projectDetailsIntro}
                 </p>
               </div>
@@ -1063,7 +1064,7 @@ export default function SimaProject({
             </div>
           </motion.div>
 
-          {activeDetail && (
+{activeDetail && (
             <div
               id="sima-project-detail-modal"
               className="fixed inset-0 z-50 flex items-center justify-center bg-portfolio/88 px-3 py-4 backdrop-blur-xl sm:px-5 sm:py-6"
@@ -1072,6 +1073,7 @@ export default function SimaProject({
               aria-labelledby="sima-project-detail-modal-title"
               onMouseDown={handleDetailBackdropClick}
             >
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(56,189,248,0.06),transparent_50%),radial-gradient(ellipse_at_70%_80%,rgba(45,212,191,0.05),transparent_50%)]" aria-hidden="true" />
               <div className="relative flex max-h-[92svh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-brand/25 bg-[#06111d]/95 shadow-[0_30px_90px_rgba(2,6,23,0.75)]">
                 <div className="flex items-start justify-between gap-4 border-b border-soft bg-surface-elevated/75 px-4 py-4 sm:px-6">
                   <div>
@@ -1106,7 +1108,7 @@ export default function SimaProject({
             </div>
           )}
 
-          {/* 6. TRABAJO COLABORATIVO (PERMANENTE ESCRITORIO Y MÓVIL) */}
+          {/* 6. TRABAJO COLABORATIVO (PERMANENTE ESCRITORIO Y M�VIL) */}
           <motion.div variants={itemVariants}>
             <Card className="p-5 sm:p-6 lg:p-8 border border-soft bg-surface-elevated/40 relative">
               <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
@@ -1119,7 +1121,7 @@ export default function SimaProject({
                   <h3 className="text-2xl font-bold text-primary mb-2">
                     {simaContent.ui.teamTitle}
                   </h3>
-                  <p className="text-secondary text-sm sm:text-base leading-7 max-w-4xl">
+                  <p className="text-secondary text-sm sm:text-base leading-relaxed max-w-4xl">
                     {simaContent.collaboration} {simaContent.ui.teamText}
                   </p>
                 </div>

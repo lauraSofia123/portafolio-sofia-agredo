@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { 
   Monitor, 
   Smartphone, 
@@ -9,11 +9,14 @@ import {
   ArrowRight 
 } from "lucide-react";
 import { skillCategories } from "../../data/skills";
+import { useFadeUpVariants } from "../../lib/motion";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import Card from "../ui/Card";
 import Badge from "../ui/Badge";
 import Button from "../ui/Button";
+import IconBadge from "../ui/IconBadge";
+import SectionGlow from "../ui/SectionGlow";
 
 const iconMap = {
   Monitor,
@@ -25,27 +28,19 @@ const iconMap = {
 };
 
 export default function Skills() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } }
-  };
+  const { containerVariants, itemVariants } = useFadeUpVariants({
+    stagger: 0.1,
+    distance: 15,
+    duration: 0.4,
+  });
 
   return (
     <section id="habilidades" className="scroll-mt-28 py-20 lg:py-24 bg-surface/30 relative">
-      {/* Glow ambiental */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
-        <div className="absolute top-1/2 -left-20 sm:-left-12 lg:left-0 w-[240px] sm:w-[320px] lg:w-[400px] h-[240px] sm:h-[320px] lg:h-[400px] bg-brand/5 rounded-full blur-[80px] lg:blur-[100px]" />
-      </div>
+      <SectionGlow
+        circles={[
+          "top-1/2 -left-20 sm:-left-12 lg:left-0 w-[240px] sm:w-[320px] lg:w-[400px] h-[240px] sm:h-[320px] lg:h-[400px] bg-brand/5 rounded-full blur-[80px] lg:blur-[100px]",
+        ]}
+      />
 
       <Container>
         <motion.div
@@ -72,9 +67,7 @@ export default function Skills() {
                 <motion.div key={category.id} variants={itemVariants} className="h-full">
                   <Card interactive className="p-6 h-full flex flex-col gap-4 border border-soft bg-surface-elevated/40">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="w-10 h-10 bg-brand/10 rounded-lg flex items-center justify-center border border-brand/20 shrink-0">
-                        <IconComponent className="text-brand w-5 h-5" aria-hidden="true" />
-                      </div>
+                      <IconBadge icon={IconComponent} />
                       {category.scopeNote && (
                         <Badge 
                           variant={category.badgeVariant || "neutral"} 
@@ -89,7 +82,7 @@ export default function Skills() {
                       <h3 className="text-xl font-bold text-primary tracking-tight">
                         {category.title}
                       </h3>
-                      <p className="text-secondary text-sm leading-relaxed">
+                      <p className="text-secondary text-sm sm:text-base leading-relaxed">
                         {category.description}
                       </p>
                     </div>
@@ -99,7 +92,7 @@ export default function Skills() {
                       {category.skills.map((skill) => (
                         <span 
                           key={skill} 
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-surface border border-soft text-secondary transition-colors hover:border-brand/30 hover:text-primary"
+                          className="px-2.5 py-1 text-sm font-medium rounded-md bg-surface border border-soft text-secondary transition-colors hover:border-brand/30 hover:text-primary"
                         >
                           {skill}
                         </span>
@@ -118,7 +111,7 @@ export default function Skills() {
                 <h3 className="text-xl md:text-2xl font-bold text-primary tracking-tight">
                   ¿Quieres conocer el proyecto destacado?
                 </h3>
-                <p className="text-secondary text-sm md:text-base leading-relaxed">
+                <p className="text-secondary text-base leading-relaxed">
                   Revisa la información general, funcionalidades, tecnologías y estado actual de SIMA.
                 </p>
               </div>

@@ -33,10 +33,10 @@ export const simaData = {
         title: "Funciones Verificadas Y Evolución Controlada",
         text: "El proyecto cuenta con capacidades implementadas, módulos parciales correctamente identificados y una línea futura de analítica e IA sin presentarla como función productiva actual.",
       },
-      {
+{
         label: "Resultado",
         title: "Proyecto desplegado en producción",
-        text: "El sistema se presenta como proyecto colaborativo desplegado, sin afirmar producción oficial del SENA ni uso institucional generalizado.",
+        text: "El sistema fue desarrollado y desplegado como proyecto colaborativo, integrando funcionalidades web, móvil y backend para apoyar el seguimiento y la gestión de aprendices.",
       },
     ],
   },

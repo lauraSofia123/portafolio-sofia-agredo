@@ -2,16 +2,13 @@
 import { ArrowRight } from "lucide-react";
 import { profileData } from "../../data/profile";
 import { useLanguage } from "../../i18n/useLanguage";
+import { useFadeUpVariants } from "../../lib/motion";
+import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 import WhatsAppIcon from "../ui/WhatsAppIcon";
-
-const profileImage = {
-  webp: "/images/profile/sofia-desarrolladora-portafolio-v2.webp",
-  png: "/images/profile/sofia-desarrolladora-portafolio-v2.png",
-  width: 1024,
-  height: 1536,
-};
+import SectionGlow from "../ui/SectionGlow";
+import { heroImage } from "../../assets/media";
 
 function GreenWhatsAppIcon({ className = "" }) {
   return <WhatsAppIcon twoTone className={`${className} !w-6 !h-6 text-emerald-400`} />;
@@ -20,7 +17,7 @@ function GreenWhatsAppIcon({ className = "" }) {
 function ProfessionalPhoto({ alt }) {
   return (
     <div className="relative mx-auto w-full max-w-[min(74vw,300px)] sm:max-w-[315px] lg:max-w-[325px]">
-      <div
+<div
         className="absolute -inset-4 rounded-[1.8rem] bg-[radial-gradient(circle_at_50%_8%,rgba(56,189,248,0.16),transparent_46%),radial-gradient(circle_at_20%_92%,rgba(45,212,191,0.12),transparent_42%)] blur-2xl"
         aria-hidden="true"
       />
@@ -31,14 +28,16 @@ function ProfessionalPhoto({ alt }) {
         />
         <div className="relative aspect-[2/3] rounded-[1.15rem] border border-white/10 bg-black/20 overflow-hidden">
           <picture>
-            <source srcSet={profileImage.webp} type="image/webp" />
+            <source srcSet={heroImage.avif} type="image/avif" sizes={heroImage.sizes} />
+            <source srcSet={heroImage.webp} type="image/webp" sizes={heroImage.sizes} />
             <img
-              src={profileImage.png}
+              src={heroImage.fallback}
               alt={alt}
-              width={profileImage.width}
-              height={profileImage.height}
+              width={heroImage.width}
+              height={heroImage.height}
               loading="eager"
               fetchPriority="high"
+              decoding="async"
               className="block w-full h-full object-cover object-center"
             />
           </picture>
@@ -50,27 +49,15 @@ function ProfessionalPhoto({ alt }) {
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const { containerVariants, itemVariants } = useFadeUpVariants({
+    stagger: 0.12,
+    distance: 14,
+  });
   const { t } = useLanguage();
-  const whatsappHref = `https://wa.me/${profileData.contact.whatsappNumber}?text=${encodeURIComponent(
+  const whatsappHref = buildWhatsAppUrl(
+    profileData.contact.whatsappNumber,
     t.hero.whatsappMessage
-  )}`;
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: shouldReduceMotion ? 0 : 0.12 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: shouldReduceMotion ? 0.01 : 0.45, ease: "easeOut" },
-    },
-  };
+  );
 
   return (
     <section
@@ -78,8 +65,12 @@ export default function Hero() {
       className="relative min-h-[100svh] pt-24 sm:pt-28 lg:pt-[7.5rem] pb-14 sm:pb-16 lg:pb-[4.5rem] flex items-center overflow-hidden"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
-        <div className="absolute top-10 -left-24 sm:-left-10 lg:left-10 w-[260px] sm:w-[380px] lg:w-[520px] h-[260px] sm:h-[380px] lg:h-[520px] bg-brand/10 rounded-full blur-[90px] lg:blur-[120px]" />
-        <div className="absolute bottom-0 -right-20 sm:right-0 lg:right-20 w-[240px] sm:w-[360px] lg:w-[500px] h-[240px] sm:h-[360px] lg:h-[500px] bg-accent/10 rounded-full blur-[90px] lg:blur-[120px]" />
+        <SectionGlow
+          circles={[
+            "top-10 -left-24 sm:-left-10 lg:left-10 w-[260px] sm:w-[380px] lg:w-[520px] h-[260px] sm:h-[380px] lg:h-[520px] bg-brand/10 rounded-full blur-[90px] lg:blur-[120px]",
+            "bottom-0 -right-20 sm:right-0 lg:right-20 w-[240px] sm:w-[360px] lg:w-[500px] h-[240px] sm:h-[360px] lg:h-[500px] bg-accent/10 rounded-full blur-[90px] lg:blur-[120px]",
+          ]}
+        />
       </div>
 
       <Container>
@@ -128,7 +119,7 @@ export default function Hero() {
               ))}
             </motion.div>
 
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-1 sm:pt-2">
+            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-1 sm:pt-2">
               <Button
                 href="#proyectos"
                 variant="primary"

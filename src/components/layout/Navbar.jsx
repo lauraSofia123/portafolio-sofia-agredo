@@ -1,16 +1,18 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { profileData } from "../../data/profile";
 import { useLanguage } from "../../i18n/useLanguage";
 import Container from "../ui/Container";
 import LanguageToggle from "../ui/LanguageToggle";
+import BackgroundToggle from "../ui/BackgroundToggle";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+const [isOpen, setIsOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const { t } = useLanguage();
   const navLinks = t.nav.links;
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -45,13 +47,29 @@ export default function Navbar() {
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
 
+    const header = headerRef.current;
+    const siblings = header?.parentElement?.children
+      ? Array.from(header.parentElement.children)
+      : [];
+
+    siblings.forEach((el) => {
+      if (el !== header) {
+        el.inert = isOpen;
+      }
+    });
+
     return () => {
       document.body.style.overflow = "";
+      siblings.forEach((el) => {
+        if (el !== header) {
+          el.inert = false;
+        }
+      });
     };
   }, [isOpen]);
 
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-[76px] bg-transparent backdrop-blur-sm border-b border-white/5">
+return (
+    <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 h-[76px] bg-transparent backdrop-blur-sm border-b border-white/5">
       <Container className="h-full flex items-center justify-between">
         <a
           href="#inicio"
@@ -78,7 +96,9 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <LanguageToggle />
+<LanguageToggle />
+
+          <BackgroundToggle />
 
         </nav>
 
@@ -116,8 +136,12 @@ export default function Navbar() {
                 </a>
               ))}
 
-              <div className="px-4 py-2">
+<div className="px-4 py-2">
                 <LanguageToggle className="w-full justify-center" />
+              </div>
+
+              <div className="px-4 py-2">
+                <BackgroundToggle className="w-full justify-center" />
               </div>
 
             </nav>

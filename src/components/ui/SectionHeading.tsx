@@ -1,12 +1,19 @@
-export default function SectionHeading({ 
-  eyebrow, 
-  title, 
-  description, 
-  align = "center" 
-}) {
-  const aligns = {
+interface SectionHeadingProps {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+}
+
+export default function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "center",
+}: SectionHeadingProps) {
+  const aligns: Record<NonNullable<SectionHeadingProps["align"]>, string> = {
     left: "text-left",
-    center: "text-center mx-auto"
+    center: "text-center mx-auto",
   };
 
   return (
@@ -20,9 +27,7 @@ export default function SectionHeading({
         {title}
       </h2>
       {description && (
-        <p className="text-secondary text-base sm:text-lg leading-relaxed">
-          {description}
-        </p>
+        <p className="text-secondary text-base sm:text-lg leading-relaxed">{description}</p>
       )}
     </div>
   );

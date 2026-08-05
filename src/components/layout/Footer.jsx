@@ -1,15 +1,14 @@
 ﻿import { Code2, Mail, MapPin, Phone } from "lucide-react";
 import { profileData } from "../../data/profile";
 import { useLanguage } from "../../i18n/useLanguage";
+import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import Container from "../ui/Container";
 import WhatsAppIcon from "../ui/WhatsAppIcon";
 
 export default function Footer() {
   const { t } = useLanguage();
   const { contact } = profileData;
-  const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-    t.hero.whatsappMessage
-  )}`;
+  const whatsappUrl = buildWhatsAppUrl(contact.whatsappNumber, t.hero.whatsappMessage);
 
   const contactLinks = [
     {

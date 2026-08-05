@@ -1,4 +1,36 @@
-export const profileData = {
+export interface ProfileContact {
+  city: string;
+  phoneDisplay: string;
+  whatsappNumber: string;
+  email: string;
+  whatsapp: {
+    number: string;
+    message: string;
+  };
+  github: {
+    url: string;
+    label: string;
+  };
+}
+
+export interface ProfileData {
+  name: string;
+  shortName: string;
+  role: string;
+  availability: string;
+  location: string;
+  city: string;
+  github: string;
+  description: string;
+  projectDescription: string;
+  program: string;
+  institution: string;
+  academicStatus: string;
+  objective: string;
+  contact: ProfileContact;
+}
+
+export const profileData: ProfileData = {
   name: "Sofia Agredo",
   shortName: "SA",
   role: "Desarrolladora de software junior | Tecnóloga en formación",

@@ -1,4 +1,16 @@
-export const skillCategories = [
+export type BadgeVariant = "blue" | "teal" | "green" | "red" | "orange" | "neutral";
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  skills: string[];
+  scopeNote: string | null;
+  badgeVariant: BadgeVariant | null;
+}
+
+export const skillCategories: SkillCategory[] = [
   {
     id: "frontend-web",
     title: "Frontend web",
@@ -74,13 +86,7 @@ export const skillCategories = [
     title: "Backend y datos",
     description: "Tecnologías presentes dentro del ecosistema colaborativo de SIMA y su integración frontend-backend.",
     icon: "Server",
-    skills: [
-      "Node.js",
-      "Express",
-      "Sequelize",
-      "MySQL",
-      "API REST"
-    ],
+    skills: ["Node.js", "Express", "Sequelize", "MySQL", "API REST"],
     scopeNote: "Conocimiento aplicado en integración",
     badgeVariant: "neutral"
   },

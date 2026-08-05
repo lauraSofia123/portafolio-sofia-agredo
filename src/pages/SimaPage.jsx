@@ -12,7 +12,6 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { profileData } from "../data/profile";
 import { getSimaData } from "../data/sima";
 import { useLanguage } from "../i18n/useLanguage";
 import SimaProject, {
@@ -24,13 +23,8 @@ import Container from "../components/ui/Container";
 import Card from "../components/ui/Card";
 import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
-import WhatsAppIcon from "../components/ui/WhatsAppIcon";
 
 const summaryIcons = [Radar, Layers3, ShieldCheck, CheckCircle2];
-
-function GreenWhatsAppIcon({ className = "" }) {
-  return <WhatsAppIcon twoTone className={`${className} !w-6 !h-6 text-emerald-400`} />;
-}
 
 export default function SimaPage({ onNavigate }) {
   const { language, t } = useLanguage();
@@ -38,10 +32,8 @@ export default function SimaPage({ onNavigate }) {
   const simaContent = getSimaData(language);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
   const [isTechModalOpen, setIsTechModalOpen] = useState(false);
-  const closeGalleryButtonRef = useRef(null);
+const closeGalleryButtonRef = useRef(null);
   const closeTechButtonRef = useRef(null);
-  const whatsapp = profileData.contact.whatsapp;
-  const whatsappHref = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(t.hero.whatsappMessage)}`;
 
   const openGalleryModal = (event) => {
     event?.preventDefault();
@@ -297,7 +289,7 @@ export default function SimaPage({ onNavigate }) {
         showVisualOverview={false}
       />
 
-      {isGalleryModalOpen && (
+{isGalleryModalOpen && (
         <div
           id="sima-gallery-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-portfolio/88 px-3 py-4 backdrop-blur-xl sm:px-5 sm:py-6"
@@ -306,6 +298,7 @@ export default function SimaPage({ onNavigate }) {
           aria-labelledby="sima-gallery-modal-title"
           onMouseDown={handleGalleryBackdropClick}
         >
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(56,189,248,0.06),transparent_50%),radial-gradient(ellipse_at_70%_80%,rgba(45,212,191,0.05),transparent_50%)]" aria-hidden="true" />
           <div className="relative flex max-h-[92svh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-brand/25 bg-[#06111d]/95 shadow-[0_30px_90px_rgba(2,6,23,0.75)]">
             <div className="flex items-start justify-between gap-4 border-b border-soft bg-surface-elevated/75 px-4 py-4 sm:px-6">
               <div>
@@ -340,7 +333,7 @@ export default function SimaPage({ onNavigate }) {
         </div>
       )}
 
-      {isTechModalOpen && (
+{isTechModalOpen && (
         <div
           id="sima-tech-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-portfolio/88 px-3 py-4 backdrop-blur-xl sm:px-5 sm:py-6"
@@ -349,6 +342,7 @@ export default function SimaPage({ onNavigate }) {
           aria-labelledby="sima-tech-modal-title"
           onMouseDown={handleTechBackdropClick}
         >
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(56,189,248,0.06),transparent_50%),radial-gradient(ellipse_at_70%_80%,rgba(45,212,191,0.05),transparent_50%)]" aria-hidden="true" />
           <div className="relative flex max-h-[92svh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-accent/25 bg-[#06111d]/95 shadow-[0_30px_90px_rgba(2,6,23,0.75)]">
             <div className="flex items-start justify-between gap-4 border-b border-soft bg-surface-elevated/75 px-4 py-4 sm:px-6">
               <div>
@@ -396,7 +390,7 @@ export default function SimaPage({ onNavigate }) {
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+<div className="flex flex-col sm:flex-row gap-3 shrink-0">
                 <Button
                   href="/#proyectos"
                   onClick={handleInternalNavigation("/#proyectos")}
@@ -405,17 +399,6 @@ export default function SimaPage({ onNavigate }) {
                   aria-label={page.backProjectsAria}
                 >
                   {page.backProjects}
-                </Button>
-                <Button
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="secondary"
-                  icon={GreenWhatsAppIcon}
-                  className="focus-visible:ring-accent"
-                  aria-label={page.whatsappAria}
-                >
-                  {page.whatsapp}
                 </Button>
               </div>
             </div>
